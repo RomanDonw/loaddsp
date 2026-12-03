@@ -15,7 +15,8 @@ DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPMod
     if (!lapi->addport("dummy", NULL, DSPPortDirection_Output, 0))
     { lapi->log(DSPLogLevel_Fatal, "failed adding dummy output port"); return DSPModuleReturnCode_Stop; }
 
-    opts->sysname = "test module 1";
+    opts->sysname = "testmod1";
+    opts->dispname = "test module 1";
     return DSPModuleReturnCode_Continue;
 }
 
