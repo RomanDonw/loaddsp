@@ -13,7 +13,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-const unsigned short dspmodule_requiredAPIversion = 4;
+const unsigned short dspmodule_requiredAPIversion = 5;
 
 static float ampmod = 0, volmod = 0.1;
 static void *infiledata, *outport;
@@ -99,7 +99,5 @@ DSPModuleReturnCode dspmodule_process(const DSPLoaderAPI * restrict lapi, DSPMod
     return DSPModuleReturnCode_Continue;
 }
 
-void dspmodule_cleanup(DSPModuleCleanupFunctionOptions * restrict opts)
-{
-    free(infiledata);
-}
+void dspmodule_cleanup(const DSPLoaderAPI * restrict lapi, DSPModuleCleanupFunctionOptions * restrict opts)
+{ free(infiledata); }

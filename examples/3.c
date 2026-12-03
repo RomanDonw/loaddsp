@@ -11,7 +11,7 @@
 #include <getopt.h>
 #include <stdbool.h>
 
-const unsigned short dspmodule_requiredAPIversion = 4;
+const unsigned short dspmodule_requiredAPIversion = 5;
 
 static unsigned short freq = 0;
 static float minvalue = -1, maxvalue = 1, volmod = 0.1;

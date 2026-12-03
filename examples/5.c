@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-const unsigned short dspmodule_requiredAPIversion = 4;
+const unsigned short dspmodule_requiredAPIversion = 5;
 
 static unsigned short freq = 0;
 static float ampmod = 0, volmod = 0.5, lastsample;

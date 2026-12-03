@@ -11,7 +11,7 @@
 #include <getopt.h>
 #include <stdlib.h>
 
-const unsigned short dspmodule_requiredAPIversion = 4;
+const unsigned short dspmodule_requiredAPIversion = 5;
 
 static unsigned short ioportpairs = 0;
 static float incutthreshold = 0, inamod = 0.5, invmod = 1, minval = -0.5, maxval = 0.5, outamod = 0, outvmod = 0.1;
@@ -118,7 +118,7 @@ DSPModuleReturnCode dspmodule_process(const DSPLoaderAPI * restrict lapi, DSPMod
     return DSPModuleReturnCode_Continue;
 }
 
-void dspmodule_cleanup(DSPModuleCleanupFunctionOptions * restrict opts)
+void dspmodule_cleanup(const DSPLoaderAPI * restrict lapi, DSPModuleCleanupFunctionOptions * restrict opts)
 {
     free(outports);
     free(inports);

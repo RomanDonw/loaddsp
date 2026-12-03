@@ -11,7 +11,7 @@
 #include <getopt.h>
 #include <stdlib.h>
 
-const unsigned short dspmodule_requiredAPIversion = 4;
+const unsigned short dspmodule_requiredAPIversion = 5;
 
 static unsigned short inportscount = 0;
 static void **inports = NULL, *outport;
@@ -84,7 +84,7 @@ DSPModuleReturnCode dspmodule_process(const DSPLoaderAPI * restrict lapi, DSPMod
     return DSPModuleReturnCode_Continue;
 }
 
-void dspmodule_cleanup(DSPModuleCleanupFunctionOptions * restrict opts)
+void dspmodule_cleanup(const DSPLoaderAPI * restrict lapi, DSPModuleCleanupFunctionOptions * restrict opts)
 {
     free(inbuffers);
     free(inports);

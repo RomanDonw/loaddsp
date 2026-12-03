@@ -12,7 +12,7 @@
 #include <stdbool.h>
 #include <math.h>
 
-const unsigned short dspmodule_requiredAPIversion = 4;
+const unsigned short dspmodule_requiredAPIversion = 5;
 
 static float ampmod = 0, volmod = 0.1, freq = 0, phase = 0;
 static void *outport = NULL;
