@@ -7,7 +7,7 @@
 #ifndef DSPMODULE_H
 #define DSPMODULE_H
 
-// Current API version: 4.
+// Current API version: 5.
 
 #ifdef __cplusplus
 extern "C"
@@ -110,7 +110,7 @@ enum DSPModuleReturnCode
 
 typedef DSPModuleReturnCode DSPModuleStartupFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleStartupFunctionOptions * restrict);
 typedef DSPModuleReturnCode DSPModuleProcessFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleProcessFunctionOptions * restrict);
-typedef void DSPModuleCleanupFunctionPrototype(DSPModuleCleanupFunctionOptions * restrict);
+typedef void DSPModuleCleanupFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleCleanupFunctionOptions * restrict);
 typedef DSPModuleReturnCode DSPModuleStateChangedFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleStateChangedFunctionOptions * restrict);
 
 DSPMODULE_API extern const unsigned short dspmodule_requiredAPIversion;

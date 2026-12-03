@@ -25,6 +25,7 @@
 #include "dspmodule.h"
 #include "lapi_generic.h"
 #include "lapi_rtsafe.h"
+#include "lapi_cleanup.h"
 #include "util.h"
 
 static struct pw_main_loop *mainloop = NULL;
@@ -137,9 +138,9 @@ int main(int argc, char *argv[])
         const unsigned short *modreqver = dlsym(module, "dspmodule_requiredAPIversion");
         if (!modreqver) { printf("dlsym(\"dspmodule_requiredAPIversion\"): %s\n", dlerror()); goto errorquit_afteropenmodule; }
 
-        if (*modreqver != 4)
+        if (*modreqver != 5)
         {
-            printf("incompatible module version: supported only 4, current %hu\n", *modreqver);
+            printf("incompatible module version: supported only 5, current %hu\n", *modreqver);
             goto errorquit_afteropenmodule;
         }
     }
@@ -230,7 +231,7 @@ int main(int argc, char *argv[])
             {
                 .userdata = userdataptrs.cleanup
             };
-            modfunc_cleanup(&opts);
+            modfunc_cleanup(&lapi_cleanup, &opts);
         }
     errorquit_aftercreatefilter:
         pw_filter_destroy(filter);
