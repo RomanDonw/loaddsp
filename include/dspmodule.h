@@ -74,9 +74,9 @@ struct DSPModuleStartupFunctionOptions
 
     // Required:
     const char *sysname;
-    const char *dispname;
 
     // Optional:
+    const char *dispname;
     unsigned long forcerate;
     unsigned long forcequantum;
 

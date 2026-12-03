@@ -208,7 +208,7 @@ int main(int argc, char *argv[])
         struct spa_dict_item dictitems[4] =
         {
             SPA_DICT_ITEM_INIT(PW_KEY_NODE_NAME, opts.sysname),
-            SPA_DICT_ITEM_INIT(PW_KEY_NODE_DESCRIPTION, opts.dispname),
+            SPA_DICT_ITEM_INIT(PW_KEY_NODE_DESCRIPTION, opts.dispname ? opts.dispname : opts.sysname),
             SPA_DICT_ITEM_INIT(PW_KEY_NODE_FORCE_RATE, forceratestr),
             SPA_DICT_ITEM_INIT(PW_KEY_NODE_FORCE_QUANTUM, forcequantumstr)
         };
