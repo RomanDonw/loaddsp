@@ -182,6 +182,7 @@ int main(int argc, char *argv[])
         {
             .argc = argc - optind,
             .argv = argv + optind,
+            .loglevel = currloglevel
         };
         DSPModuleReturnCode ret = modfunc_startup(&lapi_generic, &opts);
         if (ret != DSPModuleReturnCode_Continue)

@@ -87,3 +87,27 @@ void module_log(DSPLogLevel level, const char *format, ...)
     _log("MODULE", level, format, args);
     va_end(args);
 }
+
+const char *strloglevel(DSPLogLevel level)
+{
+    switch (level)
+    {
+        case DSPLogLevel_Debug:
+            return "debug";
+
+        case DSPLogLevel_Info:
+            return "info";
+
+        case DSPLogLevel_Warning:
+            return "warning";
+
+        case DSPLogLevel_Error:
+            return "error";
+
+        case DSPLogLevel_Fatal:
+            return "fatal";
+
+        default:
+            return NULL;
+    }
+}

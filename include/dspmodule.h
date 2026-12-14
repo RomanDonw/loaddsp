@@ -56,6 +56,7 @@ struct DSPLoaderAPI
     float *(*getportbuffer)(void *port, unsigned long samplescount); // returns NULL if buffer isn't available.
 
     DSPLoaderAPILogFunctionPrototype *log;
+    const char *(*strloglevel)(DSPLogLevel);
 } typedef DSPLoaderAPI;
 
 struct DSPModuleCallbacksUserDataPointers
@@ -69,6 +70,7 @@ struct DSPModuleStartupFunctionOptions
     
     int argc;
     char * const *argv;
+    DSPLogLevel loglevel; // current minimum logging level.
 
     /* === OUT === */
 

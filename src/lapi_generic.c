@@ -80,5 +80,6 @@ const DSPLoaderAPI lapi_generic =
     .getportdispname = lapif_getportdispname,
     .setportdispname = lapif_setportdispname,
 
-    .log = module_log
+    .log = module_log,
+    .strloglevel = strloglevel
 };

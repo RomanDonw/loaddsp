@@ -13,6 +13,7 @@
 const DSPLoaderAPI lapi_rtsafe =
 {
     .getportbuffer = (float *(*)(void *, unsigned long))pw_filter_get_dsp_buffer,
-    .log = module_log
+    .log = module_log,
+    .strloglevel = strloglevel
 };
 

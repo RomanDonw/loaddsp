@@ -8,4 +8,8 @@
 
 #include "util.h"
 
-const DSPLoaderAPI lapi_cleanup = { .log = module_log };
+const DSPLoaderAPI lapi_cleanup =
+{
+    .log = module_log,
+    .strloglevel = strloglevel
+};
