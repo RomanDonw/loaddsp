@@ -56,6 +56,7 @@ int main(int argc, char *argv[])
         static const struct option longopts[] =
         {
             { .name = "help", .has_arg = no_argument, .val = 256, .flag = NULL },
+            { .name = "version", .has_arg = no_argument, .val = 257, .flag = NULL },
             {0}
         };
 
@@ -108,6 +109,10 @@ int main(int argc, char *argv[])
                         "\t\td - debug\n\t\ti - info\n\t\tw - warning\n\t\te - error\n\t\tf - fatal\n\n"
                         "  --help\n\tdisplay this help and exit\n",
                         argv[0]);
+                    return 0;
+
+                case 257:
+                    puts("Supported API version: 5.");
                     return 0;
             }
         }
