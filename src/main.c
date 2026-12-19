@@ -27,6 +27,7 @@
 #include "lapi_rtsafe.h"
 #include "lapi_cleanup.h"
 #include "util.h"
+#include "version.h"
 
 static struct pw_main_loop *mainloop = NULL;
 struct pw_filter *filter = NULL;
@@ -112,7 +113,7 @@ int main(int argc, char *argv[])
                     return 0;
 
                 case 257:
-                    puts("Supported API version: 5.");
+                    puts("Supported API version: " LAPI_SUPPORTED_VERSIONS_SHORT_STRING ".");
                     return 0;
             }
         }
@@ -143,9 +144,9 @@ int main(int argc, char *argv[])
         const unsigned short *modreqver = dlsym(module, "dspmodule_requiredAPIversion");
         if (!modreqver) { printf("dlsym(\"dspmodule_requiredAPIversion\"): %s\n", dlerror()); goto errorquit_afteropenmodule; }
 
-        if (*modreqver != 5)
+        if (!(LAPI_VERSION_MATCH(*modreqver)))
         {
-            printf("incompatible module version: supported only 5, current %hu\n", *modreqver);
+            printf("incompatible module version: supported " LAPI_SUPPORTED_VERSIONS_LONG_STRING ", current %hu\n", *modreqver);
             goto errorquit_afteropenmodule;
         }
     }
