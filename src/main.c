@@ -178,8 +178,9 @@ int main(int argc, char *argv[])
 
     {
         struct pw_properties *props = pw_properties_new(
+                PW_KEY_MEDIA_CLASS, "Audio/Duplex",
                 PW_KEY_MEDIA_TYPE, "Audio",
-                PW_KEY_MEDIA_CATEGORY, "Filter",
+                PW_KEY_MEDIA_CATEGORY, "Duplex",
                 PW_KEY_MEDIA_ROLE, "DSP",
             NULL);
         if (!props) goto errorquit_aftercreatemainloop;
