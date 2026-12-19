@@ -98,7 +98,7 @@ int main(int argc, char *argv[])
                             break;
 
                         default:
-                            puts("invalid min log level. allowed: 'i' (info), 'w' (warning), 'e' (error), 'f' (fatal)");
+                            puts("Invalid min log level enumeration value. Allowed: 'i' (info), 'w' (warning), 'e' (error), 'f' (fatal).");
                             return 1;
                     }
                     break;
@@ -122,7 +122,7 @@ int main(int argc, char *argv[])
 
     if (optind >= argc)
     {
-        puts("Missed module path.\nUse --help option to get additional information.");
+        puts("Missed module path.\nUse --help option to get an additional information.");
         return -1;
     }
 
@@ -138,24 +138,31 @@ int main(int argc, char *argv[])
             ", for example, standard POSIX 'getopt' or 'getopt_long'. Beware with use this standard function, it can cause undefined" \
             "behaviour or segmentation faults."
     #endif
-    if (!module) { printf("dlopen(): %s\n", dlerror()); return -1; }
+    if (!module) { printf("Unable to open specified module: %s.\n", dlerror()); return -1; }
 
     {
         const unsigned short *modreqver = dlsym(module, "dspmodule_requiredAPIversion");
-        if (!modreqver) { printf("dlsym(\"dspmodule_requiredAPIversion\"): %s\n", dlerror()); goto errorquit_afteropenmodule; }
+        if (!modreqver)
+        {
+            printf("Unable to resolve required symbol \"dspmodule_requiredAPIversion\": %s.\n"
+                "Maybe specified binary is not an compatible DSP module?\n", dlerror());
+            goto errorquit_afteropenmodule;
+        }
 
         if (!(LAPI_VERSION_MATCH(*modreqver)))
         {
-            printf("incompatible module version: supported " LAPI_SUPPORTED_VERSIONS_LONG_STRING ", current %hu\n", *modreqver);
+            printf("Incompatible module version: supported " LAPI_SUPPORTED_VERSIONS_LONG_STRING ", current %hu.\n", *modreqver);
             goto errorquit_afteropenmodule;
         }
     }
 
     DSPModuleStartupFunctionPrototype *modfunc_startup = dlsym(module, "dspmodule_startup");
-    if (!modfunc_startup) { printf("dlsym(\"dspmodule_startup\"): %s\n", dlerror()); goto errorquit_afteropenmodule; }
+    if (!modfunc_startup)
+    { printf("Unable to resolve required symbol \"dspmodule_startup\": %s.\n", dlerror()); goto errorquit_afteropenmodule; }
 
     modfunc_process = dlsym(module, "dspmodule_process");
-    if (!modfunc_process) { printf("dlsym(\"dspmodule_process\"): %s\n", dlerror()); goto errorquit_afteropenmodule; }
+    if (!modfunc_process)
+    { printf("Unable to resolve required symbol \"dspmodule_process\": %s.\n", dlerror()); goto errorquit_afteropenmodule; }
 
     DSPModuleCleanupFunctionPrototype *modfunc_cleanup = dlsym(module, "dspmodule_cleanup");
     modfunc_chstate = dlsym(module, "dspmodule_statechanged");
