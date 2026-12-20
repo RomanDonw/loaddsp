@@ -9,14 +9,25 @@
 
 // Current API version: 5.
 
+#if defined(__GNUC__) || defined(__clang__)
+    #define DSPMODULE_API __attribute__((visibility("default")))
+#else
+    #define DSPMODULE_API
+#endif
+
 #ifdef __cplusplus
+    #if defined(__GNUC__) || defined(__clang__)
+        #define DSPMODULE_RESTRICT __restrict__
+    #else
+        #define DSPMODULE_RESTRICT
+    #endif
 extern "C"
 {
+#else
+    #define DSPMODULE_RESTRICT restrict
 #endif
 
 #include <stddef.h>
-
-#define DSPMODULE_API __attribute__((visibility("default")))
 
 enum DSPPortDirection
 {
@@ -110,10 +121,10 @@ enum DSPModuleReturnCode
     DSPModuleReturnCode_Stop = 2 // error quit (raised by runtime error).
 } typedef DSPModuleReturnCode;
 
-typedef DSPModuleReturnCode DSPModuleStartupFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleStartupFunctionOptions * restrict);
-typedef DSPModuleReturnCode DSPModuleProcessFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleProcessFunctionOptions * restrict);
-typedef void DSPModuleCleanupFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleCleanupFunctionOptions * restrict);
-typedef DSPModuleReturnCode DSPModuleStateChangedFunctionPrototype(const DSPLoaderAPI * restrict, DSPModuleStateChangedFunctionOptions * restrict);
+typedef DSPModuleReturnCode DSPModuleStartupFunctionPrototype(const DSPLoaderAPI * DSPMODULE_RESTRICT, DSPModuleStartupFunctionOptions * DSPMODULE_RESTRICT);
+typedef DSPModuleReturnCode DSPModuleProcessFunctionPrototype(const DSPLoaderAPI * DSPMODULE_RESTRICT, DSPModuleProcessFunctionOptions * DSPMODULE_RESTRICT);
+typedef void DSPModuleCleanupFunctionPrototype(const DSPLoaderAPI * DSPMODULE_RESTRICT, DSPModuleCleanupFunctionOptions * DSPMODULE_RESTRICT);
+typedef DSPModuleReturnCode DSPModuleStateChangedFunctionPrototype(const DSPLoaderAPI * DSPMODULE_RESTRICT, DSPModuleStateChangedFunctionOptions * DSPMODULE_RESTRICT);
 
 DSPMODULE_API extern const unsigned short dspmodule_requiredAPIversion;
 // [dspmodule_startup]: 'dispname' is not required to be set.
