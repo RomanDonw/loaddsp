@@ -261,6 +261,12 @@ int main(int argc, char *argv[])
 
 static void procdsp(void *userdata, struct spa_io_position *position)
 {
+    if (!position->clock.duration)
+    {
+        loader_log(DSPLogLevel_Error, "got idle (zero quantum size) cycle, fully skipping...");
+        return;
+    }
+
     uint32_t duration;
     if (position->clock.duration > UINT32_MAX)
     {
