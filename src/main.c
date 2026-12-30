@@ -220,14 +220,14 @@ int main(int argc, char *argv[])
             goto errorquit_aftermodulestartup;
         }
 
-        struct spa_dict_item dictitems[4] =
+        struct spa_dict_item dictitems[] =
         {
             SPA_DICT_ITEM_INIT(PW_KEY_NODE_NAME, opts.sysname),
             SPA_DICT_ITEM_INIT(PW_KEY_NODE_DESCRIPTION, opts.dispname ? opts.dispname : opts.sysname),
             SPA_DICT_ITEM_INIT(PW_KEY_NODE_FORCE_RATE, forceratestr),
             SPA_DICT_ITEM_INIT(PW_KEY_NODE_FORCE_QUANTUM, forcequantumstr)
         };
-        struct spa_dict propsdict = SPA_DICT_INIT(dictitems, 2);
+        struct spa_dict propsdict = SPA_DICT_INIT(dictitems, sizeof(dictitems) / sizeof(*dictitems));
         pw_filter_update_properties(filter, NULL, &propsdict);
     }
 
