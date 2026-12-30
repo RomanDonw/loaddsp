@@ -6,15 +6,35 @@
 
 #include "dspmodule.h"
 
+#include <getopt.h>
+#include <stdio.h>
+
 const unsigned short dspmodule_requiredAPIversion = 5;
 
 DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPModuleStartupFunctionOptions * restrict opts)
 {
-    if (!lapi->addport("dummy", NULL, DSPPortDirection_Input, 0))
+    for (int p; (p = getopt(opts->argc, opts->argv, "r:q:")) != -1;) switch (p)
+    {
+        case 'r':
+            if (sscanf(optarg, "%lu", &opts->forcerate) < 1)
+            { lapi->log(DSPLogLevel_Fatal, "failed parsing option -r"); return DSPModuleReturnCode_Stop; }
+            break;
+
+        case 'q':
+            if (sscanf(optarg, "%lu", &opts->forcequantum) < 1)
+            { lapi->log(DSPLogLevel_Fatal, "failed parsing option -q"); return DSPModuleReturnCode_Stop; }
+            break;
+    }
+
+    if (!lapi->addport("dummy_in", NULL, DSPPortDirection_Input, 0))
     { lapi->log(DSPLogLevel_Fatal, "failed adding dummy input port"); return DSPModuleReturnCode_Stop; }
-    if (!lapi->addport("dummy", NULL, DSPPortDirection_Output, 0))
+    if (!lapi->addport("dummy_out", NULL, DSPPortDirection_Output, 0))
     { lapi->log(DSPLogLevel_Fatal, "failed adding dummy output port"); return DSPModuleReturnCode_Stop; }
 
+    if (opts->forcequantum) lapi->log(DSPLogLevel_Info, "quantum length (size): %lu", opts->forcequantum);
+    else lapi->log(DSPLogLevel_Info, "quantum length (size): (auto)");
+    if (opts->forcerate) lapi->log(DSPLogLevel_Info, "sample rate: %lu", opts->forcerate);
+    else lapi->log(DSPLogLevel_Info, "sample rate: (auto)");
     opts->sysname = "testmod1";
     opts->dispname = "test module 1";
     return DSPModuleReturnCode_Continue;
