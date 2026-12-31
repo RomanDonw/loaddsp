@@ -40,12 +40,12 @@ macro(mod name sourcefile)
     set_target_properties(${name} PROPERTIES PREFIX "")
 endmacro()
 
-if(BUILD_EXAMPLES)
-    set(CMAKE_CURRENT_SOURCE_DIR "examples/")
-    include("examples/CMakeLists.txt")
-endif()
-
 if(BUILD_TESTS)
     set(CMAKE_CURRENT_SOURCE_DIR "tests/")
     include("tests/CMakeLists.txt")
+endif()
+
+if(BUILD_EXAMPLES)
+    set(CMAKE_CURRENT_SOURCE_DIR "examples/")
+    include("examples/CMakeLists.txt")
 endif()
