@@ -1,3 +1,9 @@
+/*
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+*/
+
 #include "util.h"
 
 #include <stdio.h>
@@ -67,7 +73,7 @@ static void _log(const char *location, DSPLogLevel level, const char *format, va
         }
         fmt[i] = '\0';
     }
-    
+
     vprintf(fmt, args);
     putchar('\n');
 }

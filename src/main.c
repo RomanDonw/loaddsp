@@ -315,11 +315,11 @@ static void chstatedsp(void *data, enum pw_filter_state old, enum pw_filter_stat
             case PW_FILTER_STATE_PAUSED:
                 statestr = "paused";
                 break;
-            
+
             case PW_FILTER_STATE_STREAMING:
                 statestr = "streaming";
                 break;
-            
+
             default:
                 statestr = "(unknown)";
         }

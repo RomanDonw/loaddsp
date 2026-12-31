@@ -99,7 +99,7 @@ DSPModuleReturnCode dspmodule_process(const DSPLoaderAPI * restrict lapi, DSPMod
         if (!out) continue;
         const float *in = lapi->getportbuffer(inports[ch], opts->duration);
         if (!in) { memset(out, 0, sizeof(float) * opts->duration); continue; }
-        
+
         for (unsigned long i = 0; i < opts->duration; i++)
             out[i] = adjf((opts->position + i) % denom ? placeholdervalue : in[i], amplitudemodifier) * volumemodifier;
     }

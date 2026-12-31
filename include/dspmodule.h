@@ -78,7 +78,7 @@ struct DSPModuleCallbacksUserDataPointers
 struct DSPModuleStartupFunctionOptions
 {
     /* === IN === */
-    
+
     int argc;
     char * const *argv;
     DSPLogLevel loglevel; // current minimum logging level.

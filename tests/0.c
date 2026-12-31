@@ -12,8 +12,7 @@ DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPMod
 {
     lapi->log(DSPLogLevel_Fatal, "current log level: %s", lapi->strloglevel(opts->loglevel));
     lapi->log(DSPLogLevel_Fatal, "log level strings:");
-    for (DSPLogLevel l = DSPLogLevel_Debug; l < DSPLogLevel_Fatal; l++)
-        lapi->log(l, "%s", lapi->strloglevel(l));
+    for (DSPLogLevel l = DSPLogLevel_Debug; l < DSPLogLevel_Fatal; l++) lapi->log(l, "%s", lapi->strloglevel(l));
 
     lapi->log(DSPLogLevel_Debug, "debug\ntext");
     lapi->log(DSPLogLevel_Info, "info\ntext");
