@@ -9,7 +9,7 @@
 #include <getopt.h>
 #include <stdio.h>
 
-const unsigned short dspmodule_requiredAPIversion = 5;
+const unsigned short dspmodule_requiredAPIversion = 6;
 
 DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPModuleStartupFunctionOptions * restrict opts)
 {
@@ -26,9 +26,9 @@ DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPMod
             break;
     }
 
-    if (!lapi->addport("dummy_in", NULL, DSPPortDirection_Input, 0))
+    if (!lapi->addport("dummy_in", NULL, DSPPortDirection_Input, 0, DSPPortChannelMapping_Mono))
     { lapi->log(DSPLogLevel_Fatal, "failed adding dummy input port"); return DSPModuleReturnCode_Stop; }
-    if (!lapi->addport("dummy_out", NULL, DSPPortDirection_Output, 0))
+    if (!lapi->addport("dummy_out", NULL, DSPPortDirection_Output, 0, DSPPortChannelMapping_Mono))
     { lapi->log(DSPLogLevel_Fatal, "failed adding dummy output port"); return DSPModuleReturnCode_Stop; }
 
     if (opts->forcequantum) lapi->log(DSPLogLevel_Info, "quantum length (size): %lu", opts->forcequantum);

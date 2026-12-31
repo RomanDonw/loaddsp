@@ -6,14 +6,14 @@
 
 #include "dspmodule.h"
 
-const unsigned short dspmodule_requiredAPIversion = 5;
+const unsigned short dspmodule_requiredAPIversion = 6;
 
 static void *inport;
 static float currpeak = 0;
 
 DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPModuleStartupFunctionOptions * restrict opts)
 {
-    if (!(inport = lapi->addport("in", NULL, DSPPortDirection_Input, 0)))
+    if (!(inport = lapi->addport("in", NULL, DSPPortDirection_Input, 0, DSPPortChannelMapping_Mono)))
     { lapi->log(DSPLogLevel_Fatal, "failed creating single input port"); return DSPModuleReturnCode_Stop; }
 
     opts->sysname = "peakvaluerec";

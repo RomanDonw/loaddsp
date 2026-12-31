@@ -6,7 +6,7 @@
 
 #include "dspmodule.h"
 
-const unsigned short dspmodule_requiredAPIversion = 5;
+const unsigned short dspmodule_requiredAPIversion = 6;
 
 DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPModuleStartupFunctionOptions * restrict opts)
 {
