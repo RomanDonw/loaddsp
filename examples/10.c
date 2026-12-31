@@ -38,7 +38,7 @@ DSPModuleReturnCode dspmodule_startup(const DSPLoaderAPI * restrict lapi, DSPMod
                 case 'v':
                     if (sscanf(optarg, "%f", &volmod) < 1) goto parseoptfail;
                     break;
-                
+
                 case 'p':
                     if (sscanf(optarg, "%f", &phase) < 1) goto parseoptfail;
                     break;

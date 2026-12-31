@@ -16,4 +16,3 @@ const DSPLoaderAPI lapi_rtsafe =
     .log = module_log,
     .strloglevel = strloglevel
 };
-

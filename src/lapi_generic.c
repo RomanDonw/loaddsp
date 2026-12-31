@@ -6,10 +6,15 @@
 
 #include "lapi_generic.h"
 
+#include <stddef.h>
+
 #include <pipewire/impl-port.h>
 
 #include "main.h"
 #include "util.h"
+
+// protection from passing NULL.
+#define WRAPPORT(port) ((port) ? (port) : (void *)1)
 
 static const char *lapif_getfiltersysname(void)
 { return spa_dict_lookup(&(pw_filter_get_properties(filter, NULL)->dict), PW_KEY_NODE_NAME); }
@@ -66,17 +71,17 @@ static void *lapif_addport(const char *sysname, const char *dispname, DSPPortDir
 }
 
 static const char *lapif_getportsysname(void *port)
-{ return spa_dict_lookup(&(pw_filter_get_properties(filter, port ? port : (void *)1 /* protection from passing NULL. */))->dict, PW_KEY_PORT_NAME); }
+{ return spa_dict_lookup(&(pw_filter_get_properties(filter, WRAPPORT(port)))->dict, PW_KEY_PORT_NAME); }
 
 static const char *lapif_getportdispname(void *port)
-{ return spa_dict_lookup(&(pw_filter_get_properties(filter, port ? port : (void *)1 /* protection from passing NULL. */))->dict, PW_KEY_PORT_ALIAS); }
+{ return spa_dict_lookup(&(pw_filter_get_properties(filter, WRAPPORT(port)))->dict, PW_KEY_PORT_ALIAS); }
 
 static void lapif_setportdispname(void *port, const char *dispname)
 {
     struct spa_dict_item dictitem = SPA_DICT_ITEM_INIT(PW_KEY_PORT_ALIAS, dispname);
     struct spa_dict propsdict = SPA_DICT_INIT(&dictitem, 1);
-    pw_filter_update_properties(filter, port ? port : (void *)1 /* protection from passing NULL. */, &propsdict);
-    pw_impl_port_update_properties(port ? port : (void *)1, &propsdict);
+    pw_filter_update_properties(filter, WRAPPORT(port), &propsdict);
+    pw_impl_port_update_properties(WRAPPORT(port), &propsdict);
 }
 
 const DSPLoaderAPI lapi_generic =
