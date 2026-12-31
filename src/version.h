@@ -7,8 +7,8 @@
 #ifndef VERSION_H
 #define VERSION_H
 
-#define LAPI_SUPPORTED_VERSIONS_SHORT_STRING "5"
-#define LAPI_SUPPORTED_VERSIONS_LONG_STRING "only 5"
-#define LAPI_VERSION_MATCH(version) ((unsigned short)version == 5)
+#define LAPI_SUPPORTED_VERSIONS_SHORT_STRING "6"
+#define LAPI_SUPPORTED_VERSIONS_LONG_STRING "only 6"
+#define LAPI_VERSION_MATCH(version) ((unsigned short)version == 6)
 
 #endif

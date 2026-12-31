@@ -24,7 +24,7 @@ static void lapif_setfilterdispname(const char *name)
     pw_filter_update_properties(filter, NULL, &propsdict);
 }
 
-static void *lapif_addport(const char *sysname, const char *dispname, DSPPortDirection direction, size_t userdatasize)
+static void *lapif_addport(const char *sysname, const char *dispname, DSPPortDirection direction, size_t userdatasize, DSPPortChannelMapping mapping)
 {
     enum pw_direction dir;
     switch (direction)
@@ -41,10 +41,21 @@ static void *lapif_addport(const char *sysname, const char *dispname, DSPPortDir
             return NULL;
     }
 
+    const char *mappingstr;
+    switch (mapping)
+    {
+        case DSPPortChannelMapping_Mono: mappingstr = "MONO"; break;
+        case DSPPortChannelMapping_FrontLeft: mappingstr = "FL"; break;
+        case DSPPortChannelMapping_FrontRight: mappingstr = "FR"; break;
+
+        case DSPPortChannelMapping_Unknown: default: mappingstr = "UNK";
+    }
+
     struct pw_properties *props = pw_properties_new(
             PW_KEY_FORMAT_DSP, "32 bit float mono audio",
             PW_KEY_PORT_NAME, sysname,
             PW_KEY_PORT_ALIAS, dispname,
+            PW_KEY_AUDIO_CHANNEL, mappingstr,
         NULL);
     if (!props) return NULL;
 

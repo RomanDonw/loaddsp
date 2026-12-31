@@ -7,7 +7,7 @@
 #ifndef DSPMODULE_H
 #define DSPMODULE_H
 
-// Current API version: 5.
+// Current API version: 6.
 
 #if defined(__GNUC__) || defined(__clang__)
     #define DSPMODULE_API __attribute__((visibility("default")))
@@ -52,14 +52,24 @@ enum DSPLogLevel
 
 typedef void DSPLoaderAPILogFunctionPrototype(DSPLogLevel, const char *format, ...);
 
+enum DSPPortChannelMapping
+{
+    DSPPortChannelMapping_Unknown = 0,
+    DSPPortChannelMapping_Generic = 0,
+
+    DSPPortChannelMapping_Mono = 1,
+    DSPPortChannelMapping_FrontLeft = 2,
+    DSPPortChannelMapping_FrontRight = 3,
+} typedef DSPPortChannelMapping;
+
 struct DSPLoaderAPI
 {
     const char *(*getfiltersysname)(void);
     const char *(*getfilterdispname)(void);
     void (*setfilterdispname)(const char *dispname);
 
-    // [addport]: returns NULL on error. 'dispname' can be NULL and 'userdatasize' can be equal to zero.
-    void *(*addport)(const char *sysname, const char *dispname, DSPPortDirection dir, size_t userdatasize);
+    // [addport]: returns NULL on error. 'dispname' can be NULL, and 'userdatasize' can be equal to zero.
+    void *(*addport)(const char *sysname, const char *dispname, DSPPortDirection dir, size_t userdatasize, DSPPortChannelMapping mapping);
     void (*removeport)(void *port);
     const char *(*getportsysname)(void *port);
     const char *(*getportdispname)(void *port);
